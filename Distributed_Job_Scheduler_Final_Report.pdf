@@ -16,7 +16,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
 endobj
 6 0 obj
-<< /Length 1578 >>
+<< /Length 1638 >>
 stream
 0.973 0.984 1.000 rg
 0.973 0.984 1.000 RG
@@ -41,28 +41,31 @@ BT /F1 11 Tf 54 520 Td (automated test summary. The complete runnable source cod
 0.090 0.125 0.200 rg
 BT /F1 11 Tf 54 504 Td (repository link.) Tj ET
 0.090 0.125 0.200 rg
-BT /F2 12 Tf 54 470 Td (Repository) Tj ET
+BT /F2 12 Tf 54 470 Td (GitHub Repository URL) Tj ET
 0.090 0.125 0.200 rg
-BT /F1 10 Tf 160 470 Td (Add GitHub repository URL here after pushing the code) Tj ET
+BT /F1 11 Tf 210 470 Td (https://github.com/Daksh209/Distributed-Job-Scheduler) Tj ET
+0.145 0.388 0.922 RG
+0.8 w
+210 466 m 520 466 l S
 0.090 0.125 0.200 rg
-BT /F2 12 Tf 54 439 Td (Local setup) Tj ET
+BT /F2 12 Tf 54 438 Td (Local setup) Tj ET
 0.090 0.125 0.200 rg
-BT /F1 10 Tf 160 439 Td (pip install -r requirements.txt) Tj ET
+BT /F1 10 Tf 160 438 Td (pip install -r requirements.txt) Tj ET
 0.090 0.125 0.200 rg
-BT /F1 10 Tf 160 423 Td (python scheduler_app.py --db scheduler.db --port 8000) Tj ET
+BT /F1 10 Tf 160 422 Td (python scheduler_app.py --db scheduler.db --port 8000) Tj ET
 0.090 0.125 0.200 rg
-BT /F1 10 Tf 160 407 Td (python -m scheduler.worker --db scheduler.db --concurrency 4) Tj ET
+BT /F1 10 Tf 160 406 Td (python -m scheduler.worker --db scheduler.db --concurrency 4) Tj ET
 0.090 0.125 0.200 rg
-BT /F2 12 Tf 54 385 Td (Docker) Tj ET
+BT /F2 12 Tf 54 384 Td (Docker) Tj ET
 0.090 0.125 0.200 rg
-BT /F1 10 Tf 160 385 Td (docker compose up --build) Tj ET
+BT /F1 10 Tf 160 384 Td (docker compose up --build) Tj ET
 endstream
 endobj
 7 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
 endobj
 8 0 obj
-<< /Length 2696 >>
+<< /Length 2798 >>
 stream
 0.059 0.090 0.165 rg
 BT /F2 18 Tf 42 740 Td (1. Assignment Deliverables Coverage) Tj ET
@@ -76,7 +79,9 @@ BT /F2 18 Tf 42 740 Td (1. Assignment Deliverables Coverage) Tj ET
 0.090 0.125 0.200 rg
 BT /F2 9 Tf 62 693 Td (Source code with setup instructions) Tj ET
 0.090 0.125 0.200 rg
-BT /F1 7 Tf 62 679 Td (Provided through GitHub repository link; setup shown on cover and README.) Tj ET
+BT /F1 7 Tf 62 679 Td (Provided through GitHub repository: https://github.com/Daksh209/Distributed-Job-) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 7 Tf 62 670 Td (Scheduler. Setup shown on cover and README.) Tj ET
 0.973 0.980 0.988 rg
 0.863 0.898 0.937 RG
 1 w
@@ -651,18 +656,18 @@ xref
 0000000224 00000 n 
 0000000299 00000 n 
 0000000435 00000 n 
-0000002065 00000 n 
-0000002201 00000 n 
-0000004949 00000 n 
-0000005086 00000 n 
-0000008510 00000 n 
-0000008648 00000 n 
-0000013570 00000 n 
-0000013708 00000 n 
-0000017256 00000 n 
-0000017394 00000 n 
+0000002125 00000 n 
+0000002261 00000 n 
+0000005111 00000 n 
+0000005248 00000 n 
+0000008672 00000 n 
+0000008810 00000 n 
+0000013732 00000 n 
+0000013870 00000 n 
+0000017418 00000 n 
+0000017556 00000 n 
 trailer
 << /Size 17 /Root 1 0 R >>
 startxref
-19832
+19994
 %%EOF

@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "Distributed_Job_Scheduler_Final_Report.pdf"
-REPO_URL = os.environ.get("GITHUB_REPO_URL", "Add GitHub repository URL here after pushing the code")
+REPO_URL = os.environ.get("GITHUB_REPO_URL", "https://github.com/Daksh209/Distributed-Job-Scheduler")
 
 class PDF:
     def __init__(self) -> None:
@@ -130,8 +130,9 @@ def cover(pdf: PDF) -> None:
         leading=16,
     )
     y -= 18
-    pdf.text(54, y, "Repository", size=12, bold=True)
-    y = pdf.paragraph(160, y, REPO_URL, width=72, size=10, leading=13)
+    pdf.text(54, y, "GitHub Repository URL", size=12, bold=True)
+    y = pdf.paragraph(210, y, REPO_URL, width=58, size=11, leading=14)
+    pdf.line(210, y + 10, 520, y + 10, color=(37, 99, 235), width=0.8)
     y -= 18
     pdf.text(54, y, "Local setup", size=12, bold=True)
     pdf.text(160, y, "pip install -r requirements.txt", size=10)
@@ -148,7 +149,7 @@ def deliverables(pdf: PDF) -> None:
     pdf.new_page()
     y = pdf.heading("1. Assignment Deliverables Coverage", 740)
     rows = [
-        ("Source code with setup instructions", "Provided through GitHub repository link; setup shown on cover and README."),
+        ("Source code with setup instructions", "Provided through GitHub repository: https://github.com/Daksh209/Distributed-Job-Scheduler. Setup shown on cover and README."),
         ("Architecture diagram", "Included in Section 2 with API, database, dashboard, and worker tiers."),
         ("ER diagram", "Included in Section 3 with required entities and relationships."),
         ("API documentation", "Included in Section 4 with auth, project, queue, job, metrics, and retry endpoints."),

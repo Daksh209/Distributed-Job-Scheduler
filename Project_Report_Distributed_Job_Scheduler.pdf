@@ -1,0 +1,564 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R] /Count 6 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 1476 >>
+stream
+0.973 0.984 1.000 rg
+0.973 0.984 1.000 RG
+1 w
+0 0 612 792 re B
+0.059 0.090 0.165 rg
+0.059 0.090 0.165 RG
+1 w
+42 610 528 110 re B
+1.000 1.000 1.000 rg
+BT /F2 28 Tf 66 678 Td (Distributed Job Scheduler) Tj ET
+0.859 0.906 1.000 rg
+BT /F1 14 Tf 66 650 Td (Engineering & Architecture Project Report) Tj ET
+0.776 0.824 0.882 rg
+BT /F1 9 Tf 66 626 Td (Backend reliability, relational database design, workers, retries, DLQ, and dashboard metrics) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 11 Tf 54 560 Td (This report summarizes a production-inspired asynchronous job scheduling platform built with) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 11 Tf 54 544 Td (Python, SQLite, concurrent workers, JWT authentication, refresh tokens, retry policies,) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 11 Tf 54 528 Td (execution logs, dead letter queue handling, tests, Docker support, and a modern dashboard.) Tj ET
+0.090 0.125 0.200 rg
+BT /F2 12 Tf 54 492 Td (Repository Link) Tj ET
+0.145 0.388 0.922 rg
+BT /F1 10 Tf 170 492 Td (https://github.com/YOUR_USERNAME/distributed-job-scheduler) Tj ET
+0.090 0.125 0.200 rg
+BT /F2 12 Tf 54 468 Td (Run Command) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 170 468 Td (python scheduler_app.py --db scheduler.db --port 8000) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 170 450 Td (python -m scheduler.worker --db scheduler.db --concurrency 4) Tj ET
+0.090 0.125 0.200 rg
+BT /F2 12 Tf 54 414 Td (Docker) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 170 414 Td (docker compose up --build) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 2570 >>
+stream
+0.059 0.090 0.165 rg
+BT /F2 18 Tf 42 740 Td (1. System Architecture) Tj ET
+0.145 0.388 0.922 RG
+1.2 w
+42 732 m 570 732 l S
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 42 712 Td (The scheduler separates user-facing APIs, durable relational state, and independent worker) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 42 698 Td (processes. Workers coordinate through atomic database transactions so multiple worker instances) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 42 684 Td (can safely poll the same queues.) Tj ET
+0.937 0.965 1.000 rg
+0.863 0.898 0.937 RG
+1 w
+62 550 150 62 re B
+0.090 0.125 0.200 rg
+BT /F2 10 Tf 72 592 Td (Dashboard) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 72 576 Td (Static HTML/CSS/JS) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 72 566 Td (management UI) Tj ET
+0.925 0.992 0.961 rg
+0.863 0.898 0.937 RG
+1 w
+232 550 150 62 re B
+0.090 0.125 0.200 rg
+BT /F2 10 Tf 242 592 Td (REST API) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 242 576 Td (Auth, projects, queues,) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 242 566 Td (jobs, metrics) Tj ET
+1.000 0.969 0.929 rg
+0.863 0.898 0.937 RG
+1 w
+402 550 150 62 re B
+0.090 0.125 0.200 rg
+BT /F2 10 Tf 412 592 Td (SQLite DB) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 412 576 Td (Normalized schema, WAL,) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 412 566 Td (indexes) Tj ET
+0.145 0.388 0.922 RG
+1.5 w
+212 581 m 232 581 l S
+0.145 0.388 0.922 RG
+1.5 w
+382 581 m 402 581 l S
+0.973 0.980 0.988 rg
+0.863 0.898 0.937 RG
+1 w
+132 430 150 62 re B
+0.090 0.125 0.200 rg
+BT /F2 10 Tf 142 472 Td (Worker A) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 142 456 Td (Poll, claim, execute,) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 142 446 Td (heartbeat) Tj ET
+0.973 0.980 0.988 rg
+0.863 0.898 0.937 RG
+1 w
+332 430 150 62 re B
+0.090 0.125 0.200 rg
+BT /F2 10 Tf 342 472 Td (Worker B) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 342 456 Td (Concurrent execution loop) Tj ET
+0.059 0.090 0.165 RG
+1 w
+402 550 m 282 492 l S
+0.059 0.090 0.165 RG
+1 w
+482 550 m 432 492 l S
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 54 360 Td (- Client creates immediate, delayed, scheduled, recurring, or batch jobs through authenticated REST APIs.) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 54 342 Td (- Jobs are persisted in queued or scheduled state with retry policy and queue metadata.) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 54 324 Td (- Workers use BEGIN IMMEDIATE transactions to atomically claim eligible jobs and respect queue concurrency limits.) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 54 306 Td (- Failures produce retry history or dead letter queue entries after max attempts are exhausted.) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 2805 >>
+stream
+0.059 0.090 0.165 rg
+BT /F2 18 Tf 42 740 Td (2. Job Lifecycle and Reliability) Tj ET
+0.145 0.388 0.922 RG
+1.2 w
+42 732 m 570 732 l S
+0.937 0.965 1.000 rg
+0.863 0.898 0.937 RG
+1 w
+54 600 82 42 re B
+0.090 0.125 0.200 rg
+BT /F2 10 Tf 64 622 Td (Queued) Tj ET
+0.937 0.965 1.000 rg
+0.863 0.898 0.937 RG
+1 w
+154 600 82 42 re B
+0.090 0.125 0.200 rg
+BT /F2 10 Tf 164 622 Td (Scheduled) Tj ET
+0.937 0.965 1.000 rg
+0.863 0.898 0.937 RG
+1 w
+264 600 82 42 re B
+0.090 0.125 0.200 rg
+BT /F2 10 Tf 274 622 Td (Claimed) Tj ET
+0.937 0.965 1.000 rg
+0.863 0.898 0.937 RG
+1 w
+374 600 82 42 re B
+0.090 0.125 0.200 rg
+BT /F2 10 Tf 384 622 Td (Running) Tj ET
+0.937 0.965 1.000 rg
+0.863 0.898 0.937 RG
+1 w
+484 600 82 42 re B
+0.090 0.125 0.200 rg
+BT /F2 10 Tf 494 622 Td (Completed) Tj ET
+0.145 0.388 0.922 RG
+1.5 w
+136 621 m 154 621 l S
+0.145 0.388 0.922 RG
+1.5 w
+236 621 m 254 621 l S
+0.145 0.388 0.922 RG
+1.5 w
+346 621 m 364 621 l S
+0.145 0.388 0.922 RG
+1.5 w
+456 621 m 474 621 l S
+1.000 0.984 0.922 rg
+0.863 0.898 0.937 RG
+1 w
+374 510 100 42 re B
+0.090 0.125 0.200 rg
+BT /F2 10 Tf 384 532 Td (Retry) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 384 516 Td (fixed / linear / exp) Tj ET
+0.996 0.886 0.886 rg
+0.863 0.898 0.937 RG
+1 w
+494 510 80 42 re B
+0.090 0.125 0.200 rg
+BT /F2 10 Tf 504 532 Td (DLQ) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 504 516 Td (permanent fail) Tj ET
+0.718 0.475 0.122 RG
+1.2 w
+415 600 m 424 552 l S
+0.761 0.255 0.227 RG
+1.2 w
+474 531 m 494 531 l S
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 42 440 Td (Every execution attempt is stored separately from the job record. This keeps job state compact) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 42 426 Td (while preserving complete execution logs, retry history, worker assignment, timestamps, and) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 42 412 Td (duration metrics.) Tj ET
+0.090 0.125 0.200 rg
+BT /F2 11 Tf 54 350 Td (Atomic claim) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 170 350 Td (The worker transaction updates status only when the job is still) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 170 336 Td (queued or scheduled.) Tj ET
+0.090 0.125 0.200 rg
+BT /F2 11 Tf 54 308 Td (Queue limits) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 170 308 Td (Concurrency is enforced per queue before each claim is committed.) Tj ET
+0.090 0.125 0.200 rg
+BT /F2 11 Tf 54 266 Td (Graceful shutdown) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 170 266 Td (Workers stop claiming new work, drain running jobs, then mark) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 170 252 Td (themselves offline.) Tj ET
+0.090 0.125 0.200 rg
+BT /F2 11 Tf 54 224 Td (Observability) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 170 224 Td (Dashboard cards and charts expose completed jobs, running jobs,) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 170 210 Td (retries, DLQ count, queue length, worker health, and throughput.) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 4121 >>
+stream
+0.059 0.090 0.165 rg
+BT /F2 18 Tf 42 740 Td (3. Relational Database Design) Tj ET
+0.145 0.388 0.922 RG
+1.2 w
+42 732 m 570 732 l S
+0.973 0.980 0.988 rg
+0.863 0.898 0.937 RG
+1 w
+50 610 125 45 re B
+0.090 0.125 0.200 rg
+BT /F2 10 Tf 60 635 Td (users) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 60 619 Td (PK UUID / FK indexed) Tj ET
+0.973 0.980 0.988 rg
+0.863 0.898 0.937 RG
+1 w
+205 610 125 45 re B
+0.090 0.125 0.200 rg
+BT /F2 10 Tf 215 635 Td (organizations) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 215 619 Td (PK UUID / FK indexed) Tj ET
+0.973 0.980 0.988 rg
+0.863 0.898 0.937 RG
+1 w
+360 610 125 45 re B
+0.090 0.125 0.200 rg
+BT /F2 10 Tf 370 635 Td (projects) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 370 619 Td (PK UUID / FK indexed) Tj ET
+0.973 0.980 0.988 rg
+0.863 0.898 0.937 RG
+1 w
+205 510 125 45 re B
+0.090 0.125 0.200 rg
+BT /F2 10 Tf 215 535 Td (queues) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 215 519 Td (PK UUID / FK indexed) Tj ET
+0.973 0.980 0.988 rg
+0.863 0.898 0.937 RG
+1 w
+360 510 125 45 re B
+0.090 0.125 0.200 rg
+BT /F2 10 Tf 370 535 Td (jobs) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 370 519 Td (PK UUID / FK indexed) Tj ET
+0.973 0.980 0.988 rg
+0.863 0.898 0.937 RG
+1 w
+50 510 125 45 re B
+0.090 0.125 0.200 rg
+BT /F2 10 Tf 60 535 Td (retry_policies) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 60 519 Td (PK UUID / FK indexed) Tj ET
+0.973 0.980 0.988 rg
+0.863 0.898 0.937 RG
+1 w
+50 400 125 45 re B
+0.090 0.125 0.200 rg
+BT /F2 10 Tf 60 425 Td (job_executions) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 60 409 Td (PK UUID / FK indexed) Tj ET
+0.973 0.980 0.988 rg
+0.863 0.898 0.937 RG
+1 w
+205 400 125 45 re B
+0.090 0.125 0.200 rg
+BT /F2 10 Tf 215 425 Td (job_logs) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 215 409 Td (PK UUID / FK indexed) Tj ET
+0.973 0.980 0.988 rg
+0.863 0.898 0.937 RG
+1 w
+360 400 125 45 re B
+0.090 0.125 0.200 rg
+BT /F2 10 Tf 370 425 Td (retry_history) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 370 409 Td (PK UUID / FK indexed) Tj ET
+0.973 0.980 0.988 rg
+0.863 0.898 0.937 RG
+1 w
+50 290 125 45 re B
+0.090 0.125 0.200 rg
+BT /F2 10 Tf 60 315 Td (workers) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 60 299 Td (PK UUID / FK indexed) Tj ET
+0.973 0.980 0.988 rg
+0.863 0.898 0.937 RG
+1 w
+205 290 125 45 re B
+0.090 0.125 0.200 rg
+BT /F2 10 Tf 215 315 Td (worker_heartbeats) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 215 299 Td (PK UUID / FK indexed) Tj ET
+0.973 0.980 0.988 rg
+0.863 0.898 0.937 RG
+1 w
+360 290 125 45 re B
+0.090 0.125 0.200 rg
+BT /F2 10 Tf 370 315 Td (dead_letter_queue) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 370 299 Td (PK UUID / FK indexed) Tj ET
+0.973 0.980 0.988 rg
+0.863 0.898 0.937 RG
+1 w
+50 180 125 45 re B
+0.090 0.125 0.200 rg
+BT /F2 10 Tf 60 205 Td (refresh_tokens) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 60 189 Td (PK UUID / FK indexed) Tj ET
+0.973 0.980 0.988 rg
+0.863 0.898 0.937 RG
+1 w
+205 180 125 45 re B
+0.090 0.125 0.200 rg
+BT /F2 10 Tf 215 205 Td (scheduled_jobs) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 215 189 Td (PK UUID / FK indexed) Tj ET
+0.392 0.455 0.545 RG
+1 w
+175 632 m 205 632 l S
+0.392 0.455 0.545 RG
+1 w
+330 632 m 360 632 l S
+0.392 0.455 0.545 RG
+1 w
+267 610 m 267 555 l S
+0.392 0.455 0.545 RG
+1 w
+330 532 m 360 532 l S
+0.392 0.455 0.545 RG
+1 w
+175 532 m 205 532 l S
+0.392 0.455 0.545 RG
+1 w
+422 510 m 112 445 l S
+0.392 0.455 0.545 RG
+1 w
+422 510 m 267 445 l S
+0.392 0.455 0.545 RG
+1 w
+422 510 m 422 445 l S
+0.392 0.455 0.545 RG
+1 w
+112 335 m 112 400 l S
+0.392 0.455 0.545 RG
+1 w
+267 335 m 267 290 l S
+0.392 0.455 0.545 RG
+1 w
+422 510 m 422 335 l S
+0.392 0.455 0.545 RG
+1 w
+112 610 m 112 225 l S
+0.392 0.455 0.545 RG
+1 w
+267 510 m 267 225 l S
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 42 125 Td (The schema is normalized around users, organizations, projects, queues, jobs, executions, retry) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 42 111 Td (history, logs, workers, heartbeats, scheduled jobs, refresh tokens, and dead letter queue) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 42 97 Td (entries. Foreign keys cascade along ownership boundaries, and indexes support claim scans,) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 42 83 Td (status filtering, worker health, and job detail lookups.) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 14 0 R >>
+endobj
+14 0 obj
+<< /Length 2271 >>
+stream
+0.059 0.090 0.165 rg
+BT /F2 18 Tf 42 740 Td (4. API Surface and Dashboard) Tj ET
+0.145 0.388 0.922 RG
+1.2 w
+42 732 m 570 732 l S
+0.145 0.388 0.922 rg
+BT /F2 9 Tf 44 690 Td (POST) Tj ET
+0.090 0.125 0.200 rg
+BT /F2 9 Tf 92 690 Td (/api/auth/register) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 270 690 Td (Create user, bcrypt/scrypt password hash, issue) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 270 680 Td (JWT + refresh token) Tj ET
+0.145 0.388 0.922 rg
+BT /F2 9 Tf 44 660 Td (POST) Tj ET
+0.090 0.125 0.200 rg
+BT /F2 9 Tf 92 660 Td (/api/auth/login) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 270 660 Td (Authenticate and issue token pair) Tj ET
+0.145 0.388 0.922 rg
+BT /F2 9 Tf 44 630 Td (POST) Tj ET
+0.090 0.125 0.200 rg
+BT /F2 9 Tf 92 630 Td (/api/auth/refresh) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 270 630 Td (Rotate refresh token and issue new access token) Tj ET
+0.145 0.388 0.922 rg
+BT /F2 9 Tf 44 600 Td (POST) Tj ET
+0.090 0.125 0.200 rg
+BT /F2 9 Tf 92 600 Td (/api/projects) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 270 600 Td (Create project under organization) Tj ET
+0.145 0.388 0.922 rg
+BT /F2 9 Tf 44 570 Td (POST) Tj ET
+0.090 0.125 0.200 rg
+BT /F2 9 Tf 92 570 Td (/api/projects/{id}/queues) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 270 570 Td (Create queue with priority, concurrency and retry) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 270 560 Td (policy) Tj ET
+0.145 0.388 0.922 rg
+BT /F2 9 Tf 44 540 Td (POST) Tj ET
+0.090 0.125 0.200 rg
+BT /F2 9 Tf 92 540 Td (/api/queues/{id}/jobs) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 270 540 Td (Enqueue immediate, delayed, scheduled, or) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 270 530 Td (recurring job) Tj ET
+0.145 0.388 0.922 rg
+BT /F2 9 Tf 44 510 Td (POST) Tj ET
+0.090 0.125 0.200 rg
+BT /F2 9 Tf 92 510 Td (/api/queues/{id}/batch) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 270 510 Td (Create batch jobs) Tj ET
+0.145 0.388 0.922 rg
+BT /F2 9 Tf 44 480 Td (GET) Tj ET
+0.090 0.125 0.200 rg
+BT /F2 9 Tf 92 480 Td (/api/projects/{id}/metrics) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 270 480 Td (Dashboard cards and chart data) Tj ET
+0.145 0.388 0.922 rg
+BT /F2 9 Tf 44 450 Td (POST) Tj ET
+0.090 0.125 0.200 rg
+BT /F2 9 Tf 92 450 Td (/api/jobs/{id}/retry) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 8 Tf 270 450 Td (Retry failed or dead job) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 16 0 R >>
+endobj
+16 0 obj
+<< /Length 1735 >>
+stream
+0.059 0.090 0.165 rg
+BT /F2 18 Tf 42 740 Td (5. Testing and Deployment) Tj ET
+0.145 0.388 0.922 RG
+1.2 w
+42 732 m 570 732 l S
+0.090 0.125 0.200 rg
+BT /F2 12 Tf 54 712 Td (Automated tests) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 170 712 Td (The unittest suite validates password hashing and token rotation,) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 170 698 Td (auth-specific errors, atomic queue claim behavior, simultaneous) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 170 684 Td (multi-worker claiming without duplicate jobs, retry history, and) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 170 670 Td (DLQ routing.) Tj ET
+0.090 0.125 0.200 rg
+BT /F2 12 Tf 54 638 Td (Docker) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 170 638 Td (Dockerfile and docker-compose.yml run the API/dashboard and a) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 170 624 Td (worker process with a shared SQLite volume.) Tj ET
+0.090 0.125 0.200 rg
+BT /F2 12 Tf 54 592 Td (Dashboard) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 170 592 Td (The UI includes login/register/logout, project creation, queue) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 170 578 Td (management, job explorer, execution detail inspection, KPI cards,) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 170 564 Td (and charts for throughput, queue depth, job status, and worker) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 170 550 Td (health.) Tj ET
+0.090 0.125 0.200 rg
+BT /F2 12 Tf 54 518 Td (Submission note) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 170 518 Td (The public GitHub repository should contain the complete runnable) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 170 504 Td (source code. This PDF is the architecture and engineering report) Tj ET
+0.090 0.125 0.200 rg
+BT /F1 10 Tf 170 490 Td (for the evaluator.) Tj ET
+endstream
+endobj
+xref
+0 17
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000154 00000 n 
+0000000224 00000 n 
+0000000299 00000 n 
+0000000435 00000 n 
+0000001963 00000 n 
+0000002099 00000 n 
+0000004721 00000 n 
+0000004858 00000 n 
+0000007716 00000 n 
+0000007854 00000 n 
+0000012028 00000 n 
+0000012166 00000 n 
+0000014490 00000 n 
+0000014628 00000 n 
+trailer
+<< /Size 17 /Root 1 0 R >>
+startxref
+16416
+%%EOF

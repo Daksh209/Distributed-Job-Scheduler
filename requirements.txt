@@ -1,0 +1,3 @@
+# Optional in local dev because the app has a secure scrypt fallback.
+# Recommended for production-style password hashing.
+bcrypt==4.2.1

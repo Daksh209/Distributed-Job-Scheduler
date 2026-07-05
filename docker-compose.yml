@@ -1,0 +1,22 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      SCHEDULER_JWT_SECRET: "change-this-secret-before-production"
+    volumes:
+      - scheduler-data:/data
+
+  worker:
+    build: .
+    command: ["python", "-m", "scheduler.worker", "--db", "/data/scheduler.db", "--concurrency", "4"]
+    environment:
+      SCHEDULER_JWT_SECRET: "change-this-secret-before-production"
+    volumes:
+      - scheduler-data:/data
+    depends_on:
+      - api
+
+volumes:
+  scheduler-data:

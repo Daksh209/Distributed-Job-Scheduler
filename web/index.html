@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Distributed Job Scheduler</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <aside>
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <div>
+          <h1>Scheduler</h1>
+          <p>Distributed jobs</p>
+        </div>
+      </div>
+      <div id="auth-panel">
+        <input id="email" placeholder="email" value="admin@example.com" />
+        <input id="password" placeholder="password" type="password" value="password123" />
+        <div class="button-pair">
+          <button id="register">Register</button>
+          <button id="login" class="secondary">Login</button>
+        </div>
+        <p id="auth-message" class="auth-message"></p>
+      </div>
+      <label>Project</label>
+      <select id="project-select"></select>
+      <button id="bootstrap" class="wide-action">Create demo project</button>
+      <button id="logout" class="logout-button" hidden>Logout</button>
+      <nav>
+        <button data-view="health" class="active">Health</button>
+        <button data-view="queues">Queues</button>
+        <button data-view="jobs">Jobs</button>
+        <button data-view="workers">Workers</button>
+      </nav>
+    </aside>
+
+    <main>
+      <header>
+        <div>
+          <p id="session">Not signed in</p>
+          <h2 id="view-title">Health</h2>
+        </div>
+        <button id="refresh" class="refresh-button">Refresh</button>
+      </header>
+
+      <section id="health" class="view active">
+        <div class="metrics kpi-grid" id="summary-cards"></div>
+        <div class="chart-grid">
+          <div class="panel chart-panel">
+            <div class="panel-heading">
+              <h3>Throughput</h3>
+              <span>Completed jobs</span>
+            </div>
+            <canvas id="throughput-chart" width="560" height="240"></canvas>
+          </div>
+          <div class="panel chart-panel">
+            <div class="panel-heading">
+              <h3>Job Status</h3>
+              <span>All queues</span>
+            </div>
+            <canvas id="status-chart" width="560" height="240"></canvas>
+          </div>
+          <div class="panel chart-panel">
+            <div class="panel-heading">
+              <h3>Queue Depth</h3>
+              <span>Pending vs running</span>
+            </div>
+            <canvas id="queue-depth-chart" width="560" height="240"></canvas>
+          </div>
+          <div class="panel chart-panel">
+            <div class="panel-heading">
+              <h3>Worker Status</h3>
+              <span>Health</span>
+            </div>
+            <canvas id="worker-status-chart" width="560" height="240"></canvas>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-heading">
+            <h3>Throughput</h3>
+            <span>Last hour</span>
+          </div>
+          <div id="throughput" class="table"></div>
+        </div>
+      </section>
+
+      <section id="queues" class="view">
+        <form id="queue-form" class="toolbar panel">
+          <input name="name" placeholder="queue name" required />
+          <input name="concurrency_limit" type="number" min="1" value="3" />
+          <button>Create queue</button>
+        </form>
+        <div id="queue-list" class="table"></div>
+      </section>
+
+      <section id="jobs" class="view">
+        <form id="job-form" class="toolbar panel">
+          <select name="queue_id" id="job-queue"></select>
+          <select name="type">
+            <option>echo</option>
+            <option>sum</option>
+            <option>sleep</option>
+            <option>flaky</option>
+            <option>fail</option>
+          </select>
+          <input name="payload" value='{"message":"hello"}' />
+          <input name="delay_seconds" type="number" min="0" placeholder="delay seconds" />
+          <button>Enqueue</button>
+        </form>
+        <div class="filters">
+          <select id="job-filter">
+            <option value="">all jobs</option>
+            <option>queued</option>
+            <option>scheduled</option>
+            <option>claimed</option>
+            <option>running</option>
+            <option>completed</option>
+            <option>dead</option>
+          </select>
+        </div>
+        <div id="job-list" class="table"></div>
+        <pre id="job-detail">Select a job to inspect its executions, logs, and retry history.</pre>
+      </section>
+
+      <section id="workers" class="view">
+        <div id="worker-list" class="table"></div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
